@@ -30,27 +30,29 @@ keys <- c("Site", "Year", "SampleRound")
 
 ## Q1 responses
 q1_abundance_ys <- c(
-  "BeeAbundance", "SyrphidAbundance", "HBAbundance", "BombusAbundance",
-  "NonBombusHBAbundance", "ButterflyHawkAbundance", "BeeSyrphLepAbundance",
-  "MeanFloralAbundance", "MeanFloweringPlantAbundance"
+  "BeeAbundance", "BombusAbundance", "SyrphidAbundance", 
+  # "HBAbundance","NonBombusHBAbundance",
+  "ButterflyHawkAbundance", "BeeSyrphLepAbundance",
+  # "MeanFloweringPlantAbundance",
+  "MeanFloralAbundance"
 )
 
 q1_richness_ys <- c(
-  "BeeRichness", "SyrphidRichness", "BombusRichness",
+  "BeeRichness", "BombusRichness", "SyrphidRichness",
   "ButterflyHawkRichness", "BeeSyrphLepRichness", "MeanFloralRichness"
 )
 
 # Each Shannon response is paired with the richness of the same group.
 shannon_richness <- c(
   BeeDiversity = "BeeRichness",
-  SyrphidDiversity = "SyrphidRichness",
   BombusDiversity = "BombusRichness",
+  SyrphidDiversity = "SyrphidRichness",
   ButterflyHawkDiversity = "ButterflyHawkRichness",
   BeeSyrphLepDiversity = "BeeSyrphLepRichness",
   MeanFloralDiversity = "MeanFloralRichness"
 )
 
-q1_shannon_ys <- c(names(shannon_richness), "MeanFloweringPlantDiversity")
+q1_shannon_ys <- c(names(shannon_richness))
 
 q1_fd_ys <- c("BeeFDis", "BeeFEve", "BeeFDiv")
 
@@ -310,7 +312,6 @@ for (group in names(model_groups)) {
     y_label = function(y) q1_y_label(y, q1_suffix[[group]])
   )
 }
-
 
 # 6. Q2: network metrics ---------------------------------------------------
 
